@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIKE — 无界登场</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --off-white: #f5f5f5;
+      --nike-orange: #ea5b0b;
+      --nike-red: #dc2626;
+      --gray-100: #f5f5f5;
+      --gray-200: #e5e5e5;
+      --gray-400: #a3a3a3;
+      --gray-500: #737373;
+      --gray-700: #404040;
+      --gray-800: #262626;
+      --gray-900: #171717;
+      --gray-950: #0a0a0a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--black);
+      color: var(--off-white);
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 20px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    nav .logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--off-white);
+    }
+
+    nav .logo span { color: var(--nike-orange); }
+
+    nav ul {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: var(--gray-400);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+
+    nav ul li a:hover { color: var(--off-white); }
+
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(234,91,11,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-left { position: relative; z-index: 2; }
+
+    .hero-left .eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--nike-orange);
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(48px, 7vw, 96px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-left h1 .highlight {
+      display: block;
+      background: linear-gradient(135deg, var(--nike-orange), var(--nike-red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-left p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--gray-400);
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+
+    .hero-left .cta-group {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-left .cta-group .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 36px;
+      background: var(--nike-orange);
+      color: var(--off-white);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      border-radius: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-left .cta-group .btn-primary:hover {
+      background: #d04f00;
+      transform: translateY(-2px);
+    }
+
+    .hero-left .cta-group .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 36px;
+      border: 1px solid var(--gray-700);
+      color: var(--off-white);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .hero-left .cta-group .btn-secondary:hover {
+      border-color: var(--off-white);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-right .shoe-frame {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1;
+    }
+
+    .hero-right .shoe-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 60px rgba(234,91,11,0.25));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-16px) rotate(-1deg); }
+    }
+
+    .hero-right .shoe-frame .badge {
+      position: absolute;
+      top: 10%;
+      right: -10%;
+      background: var(--off-white);
+      color: var(--black);
+      padding: 12px 20px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stats .stat-item {
+      padding: 32px 48px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .stats .stat-item:last-child { border-right: none; }
+
+    .stats .stat-item .num {
+      font-size: 36px;
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: var(--off-white);
+    }
+
+    .stats .stat-item .num span { color: var(--nike-orange); }
+
+    .stats .stat-item .label {
+      font-size: 12px;
+      color: var(--gray-500);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    .section-header {
+      text-align: center;
+      padding: 100px 48px 60px;
+    }
+
+    .section-header .eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--nike-orange);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .section-header h2 {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      font-size: 15px;
+      color: var(--gray-500);
+      max-width: 540px;
+      margin: 16px auto 0;
+      line-height: 1.7;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0 48px 100px;
+    }
+
+    .intro .intro-image {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+
+    .intro .intro-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .intro .intro-image:hover img { transform: scale(1.05); }
+
+    .intro .intro-text {
+      padding: 48px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .intro .intro-text .num-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--gray-500);
+      margin-bottom: 16px;
+    }
+
+    .intro .intro-text h3 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .intro .intro-text p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--gray-500);
+      margin-bottom: 24px;
+    }
+
+    .intro .intro-text .link {
+      color: var(--nike-orange);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: gap 0.2s;
+    }
+
+    .intro .intro-text .link:hover { gap: 12px; }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      padding: 0 48px 100px;
+      background: var(--black);
+    }
+
+    .categories .cat-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--gray-900);
+      cursor: pointer;
+    }
+
+    .categories .cat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .categories .cat-card:hover img { transform: scale(1.08); }
+
+    .categories .cat-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      transition: opacity 0.3s;
+    }
+
+    .categories .cat-card .overlay .cat-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--nike-orange);
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .categories .cat-card .overlay h4 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+    }
+
+    .categories .cat-card .overlay p {
+      font-size: 13px;
+      color: var(--gray-400);
+      line-height: 1.6;
+    }
+
+    .featured {
+      padding: 0 48px 100px;
+    }
+
+    .featured .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .featured .grid .item {
+      position: relative;
+      overflow: hidden;
+      background: var(--gray-900);
+    }
+
+    .featured .grid .item:first-child {
+      grid-row: 1 / 3;
+      aspect-ratio: auto;
+    }
+
+    .featured .grid .item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .featured .grid .item:hover img { transform: scale(1.06); }
+
+    .featured .grid .item .tag {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 48px 48px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .logo {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    footer .logo span { color: var(--nike-orange); }
+
+    footer .copy {
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+
+    @media (max-width: 1024px) {
+      nav { padding: 16px 24px; }
+      nav ul { gap: 24px; }
+      .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 40px; }
+      .hero-right .shoe-frame { max-width: 360px; }
+      .hero-right .shoe-frame .badge { right: 0; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stats .stat-item { padding: 24px; }
+      .intro { grid-template-columns: 1fr; padding: 0 24px 60px; }
+      .intro .intro-text { padding: 32px 24px; }
+      .categories { grid-template-columns: repeat(2, 1fr); padding: 0 24px 60px; }
+      .featured { padding: 0 24px 60px; }
+      .featured .grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .featured .grid .item:first-child { grid-row: auto; aspect-ratio: 4/3; }
+      .section-header { padding: 60px 24px 40px; }
+    }
+
+    @media (max-width: 640px) {
+      nav ul { display: none; }
+      .hero-left h1 { font-size: 40px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .categories { grid-template-columns: 1fr; }
+      .categories .cat-card { aspect-ratio: 4/3; }
+      .featured .grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">JUST <span>DO IT</span></div>
+    <ul>
+      <li><a href="#story">品牌</a></li>
+      <li><a href="#categories">分类</a></li>
+      <li><a href="#featured">精选</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">2025 秋季新品</div>
+      <h1>
+        疾速<br>
+        <span class="highlight">无界登场</span>
+      </h1>
+      <p>
+        从跑道到街头，Nike Air 系列以标志性的缓震科技与先锋设计，
+        重新定义你的每一步。不只是跑鞋，更是态度的表达。
+      </p>
+      <div class="cta-group">
+        <a href="#" class="btn-primary">探索系列 →</a>
+        <a href="#" class="btn-secondary">了解科技</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="shoe-frame">
+        <img src="https://picsum.photos/seed/nike-air-max/600/600" alt="Nike Air Max" loading="lazy">
+        <div class="badge">AIR MAX</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat-item">
+      <div class="num"><span>50</span>Y+</div>
+      <div class="label">创新历史</div>
+    </div>
+    <div class="stat-item">
+      <div class="num"><span>12K</span>+</div>
+      <div class="label">全球门店</div>
+    </div>
+    <div class="stat-item">
+      <div class="num"><span>200</span>+</div>
+      <div class="label">合作运动员</div>
+    </div>
+    <div class="stat-item">
+      <div class="num"><span>38</span>M</div>
+      <div class="label">Nike App 会员</div>
+    </div>
+  </div>
+
+  <section class="section-header" id="story">
+    <div class="eyebrow">Our Story</div>
+    <h2>始于跑道，不止于运动</h2>
+    <p>
+      从 1972 年第一双 Nike 跑鞋问世至今，我们始终相信：运动的力量能改变一切。
+    </p>
+  </section>
+
+  <div class="intro">
+    <div class="intro-image">
+      <img src="https://picsum.photos/seed/nike-story/800/600" alt="Nike 品牌故事" loading="lazy">
+    </div>
+    <div class="intro-text">
+      <div class="num-label">01 / 品牌基因</div>
+      <h3>创新是 Nike 的呼吸</h3>
+      <p>
+        Nike 始终致力于为每一位运动员带来突破性的产品体验。从 Air 气垫技术到 Flyknit 飞织鞋面，从 React 泡棉到 ZoomX 缓震系统——每一次科技革新，都是为了让你跑得更快、跳得更高、表现更强。我们的设计团队与全球顶尖运动员紧密合作，将赛场上的真实反馈转化为每一双鞋的性能升级。
+      </p>
+      <p>
+        Nike 不仅是运动装备品牌，更是一种运动文化的象征。Just Do It 不仅是一句口号，更代表着突破自我、挑战极限的精神。
+      </p>
+      <a href="#" class="link">了解更多 →</a>
+    </div>
+  </div>
+
+  <section class="section-header" id="categories">
+    <div class="eyebrow">Categories</div>
+    <h2>找到你的战场</h2>
+    <p>
+      无论你追求速度、力量还是风格，总有一双 Nike 为你而生。
+    </p>
+  </section>
+
+  <div class="categories">
+    <div class="cat-card">
+      <img src="https://picsum.photos/seed/nike-running/600/800" alt="跑步系列" loading="lazy">
+      <div class="overlay">
+        <div class="cat-label">Running</div>
+        <h4>跑步系列</h4>
+        <p>从 5 公里到马拉松，Nike 跑鞋为每一位跑者提供精准的缓震与推进力。</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://picsum.photos/seed/nike-basketball/600/800" alt="篮球系列" loading="lazy">
+      <div class="overlay">
+        <div class="cat-label">Basketball</div>
+        <h4>篮球系列</h4>
+        <p>LeBron、KD、Giannis——签名鞋系列与实战性能并重，制霸全场。</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://picsum.photos/seed/nike-lifestyle/600/800" alt="休闲生活" loading="lazy">
+      <div class="overlay">
+        <div class="cat-label">Lifestyle</div>
+        <h4>休闲生活</h4>
+        <p>Air Force 1、Dunk、Air Max——从街头文化到日常穿搭的经典之选。</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://picsum.photos/seed/nike-training/600/800" alt="训练系列" loading="lazy">
+      <div class="overlay">
+        <div class="cat-label">Training</div>
+        <h4>训练系列</h4>
+        <p>高强度训练、CrossFit、健身——为每一次力竭提供稳定的支撑与保护。</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://picsum.photos/seed/nike-soccer/600/800" alt="足球系列" loading="lazy">
+      <div class="overlay">
+        <div class="cat-label">Football</div>
+        <h4>足球系列</h4>
+        <p>Mercurial、Phantom、Tiempo——从草根到职业，掌控比赛节奏。</p>
+      </div>
+    </div>
+    <div class="cat-card">
+      <img src="https://picsum.photos/seed/nike-skateboard/600/800" alt="滑板系列" loading="lazy">
+      <div class="overlay">
+        <div class="cat-label">Skateboarding</div>
+        <h4>滑板系列</h4>
+        <p>Nike SB 系列融合街头风格与专业滑板功能，经得起磨砺。</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section-header" id="featured">
+    <div class="eyebrow">Featured</div>
+    <h2>精选鞋款</h2>
+    <p>不容错过的标志性设计与最新力作。</p>
+  </section>
+
+  <div class="featured">
+    <div class="grid">
+      <div class="item">
+        <img src="https://picsum.photos/seed/nike-featured-1/800/600" alt="Air Max Dn" loading="lazy">
+        <div class="tag">Air Max Dn · 新上市</div>
+      </div>
+      <div class="item">
+        <img src="https://picsum.photos/seed/nike-featured-2/400/300" alt="Pegasus Premium" loading="lazy">
+        <div class="tag">Pegasus Premium</div>
+      </div>
+      <div class="item">
+        <img src="https://picsum.photos/seed/nike-featured-3/400/300" alt="Air Force 1" loading="lazy">
+        <div class="tag">Air Force 1 '07</div>
+      </div>
+      <div class="item">
+        <img src="https://picsum.photos/seed/nike-featured-4/400/300" alt="Dunk Low" loading="lazy">
+        <div class="tag">Dunk Low Retro</div>
+      </div>
+      <div class="item">
+        <img src="https://picsum.photos/seed/nike-featured-5/400/300" alt="Vomero 18" loading="lazy">
+        <div class="tag">Vomero 18</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo">JUST <span>DO IT</span></div>
+    <div class="copy">© 2025 Nike, Inc. 本站仅为演示用途</div>
+  </footer>
+
+</body>
+</html>
